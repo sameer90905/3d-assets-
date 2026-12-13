@@ -1,0 +1,85 @@
+=== GBNF ===
+# Formal GBNF (llama.cpp / XGrammar / vLLM) Constrained-Decoding Grammar for Sculta-Pipe
+# Constrains Sculta-Pipe syntax. The evaluator checks names, arguments and geometry.
+
+root       ::= ws-nl (stmt (nl stmt)*)? ws-nl ("#" [^\n]*)?
+stmt       ::= def-stmt | ident ws "=" ws expr | expr
+def-stmt   ::= "def" [ \t]+ ident ws "(" ws-nl param-list? ws-nl ")" ws "=" ws expr
+param-list ::= param (ws-nl "," ws-nl param)* (ws-nl ",")?
+param      ::= ident (ws "=" ws expr)?
+expr       ::= add-expr (ws-nl "|" ws pipe-call)*
+pipe-call  ::= pipe-op "(" ws-nl arg-list? ws-nl ")"
+
+add-expr   ::= mul-expr (ws ("+" | "-") ws mul-expr)*
+mul-expr   ::= unary-expr (ws ("*" | "//" | "/" | "%") ws unary-expr)*
+unary-expr ::= ("+" | "-") ws unary-expr | atom
+
+atom       ::= call
+             | tuple-or-paren
+             | list-lit
+             | number
+             | string
+             | ident
+
+call       ::= ident "(" ws-nl arg-list? ws-nl ")"
+arg-list   ::= arg (ws-nl "," ws-nl arg)* (ws-nl ",")?
+arg        ::= (ident ws "=" ws)? expr
+
+tuple-or-paren ::= "(" ws-nl (expr (ws-nl "," ws-nl expr)* (ws-nl ",")?)? ws-nl ")"
+list-lit       ::= "[" ws-nl (list-comp | expr (ws-nl "," ws-nl expr)* (ws-nl ",")?)? ws-nl "]"
+list-comp      ::= expr [ \t\r\n]+ "for" [ \t\r\n]+ comp-targets [ \t\r\n]+ "in" [ \t\r\n]+ ("range" "(" ws-nl range-args ws-nl ")" | expr)
+comp-targets   ::= ident (ws "," ws ident)* | "(" ws-nl ident (ws-nl "," ws-nl ident)* (ws-nl ",")? ws-nl ")"
+range-args     ::= expr (ws-nl "," ws-nl expr (ws-nl "," ws-nl expr)?)?
+
+pipe-op    ::= "add" | "union" | "cut" | "sub" | "diff" | "intersect"
+             | "bevel" | "shell" | "extrude" | "inset" | "subsurf" | "subdiv"
+             | "move" | "translate" | "rot" | "rotate" | "scale"
+             | "align_z0" | "align" | "on" | "place_on" | "mirror"
+             | "pattern_linear" | "pattern_radial" | "array" | "radial"
+             | "mat" | "material" | "color"
+             | "decimate" | "lod" | "smooth" | "flat" | "solidify" | "deform"
+             | "unwrap" | "uv" | "tangents" | "decal_anchor" | "anchor" | "vcolor" | "bake_color" | "remesh" | "bisect" | "pivot" | "group"
+
+ident      ::= [a-zA-Z_] [a-zA-Z0-9_]*
+number     ::= ([0-9]+ ("." [0-9]*)? | "." [0-9]+) ([eE] [+-]? [0-9]+)?
+string     ::= "\"" [^"]* "\"" | "'" [^']* "'"
+nl         ::= ([ \t]* (("#" [^\n]*)? "\r"? "\n" | ";"))+ [ \t]*
+ws-nl      ::= ([ \t\r\n] | "#" [^\n]* "\n")*
+ws         ::= [ \t]*
+
+=== TOPIC: deform ===
+Sculta-Pipe // Deform & Solidify:
+- `solidify(t, offset=-1.0, open_top=false)` — true vertex-normal offset shell (safe on concave/curved shapes)
+- `deform("bend"|"twist"|"taper", axis=x|y|z, angle=45, factor=0.5, subdivs=0)` — auto-subdivides & deforms
+- `deform("curve", path=[(x,y,z),...], axis=x|y|z)` — parallel-transport curve warp (accepts `bezier()`/`nurbs()`)
+- `deform("lattice", corners=[8 Vec3 points in (x,y,z) bit order: 000,100,010,110,001,101,011,111])` — trilinear 3D FFD cage
+=== TOPIC: curves ===
+Sculta-Pipe // Curves & Sketch Holes:
+- `bezier([(x,y,z),...], segs=24)` -> returns 3D path list for `tube()`, `sweep()`, `deform("curve")`
+- `nurbs([(x,y,z),...], degree=3, segs=32, weights=)` -> clamped Cox-de Boor NURBS 3D path
+- `extrude2d(outer, z0, z1, holes=[[(x,y),...], ...])` -> watertight extrusion with inner holes (no booleans)
+- `sweep(profile2d, path3d, scale_end=1.0, twist=0.0, closed=false)` -> tapered/twisted 3D rail sweep
+=== TOPIC: uv ===
+Sculta-Pipe // Smooth Normals, Tangents & LSCM UVs:
+- `smooth(angle=35, weighted=true)` / `flat()` — auto-smooth & area/angle-weighted normals in GLB
+- Bare `smooth(50)` or bare `flat()` (no part) changes the default for every part that never calls `smooth()`/`flat()`
+- `unwrap(angle=45, margin=0.01)` — pure-Rust LSCM conformal UV unwrap + MaxRects atlas pack into [0,1]^2 (auto-emits MikkTSpace glTF `TANGENT`)
+- `tangents(mode="mikk"|"radial", origin=, axis=)` — emit glTF `TANGENT` (`VEC4`); `"radial"` infers revolution axis for spun-metal anisotropy
+- `vcolor(color=, low=, high=, axis=z, sun=, shadow=, ambient=0.35, steps=0, ao=0, faces=, multiply=false)` — bake per-corner vertex colors (gradients, directional/toon ramps, base/underside AO) exported as glTF 2.0 `COLOR_0`
+- `decimate(ratio=0.5, faces=)` — Link-Condition QEM LOD reduction keeping WT=ok NM=0
+=== TOPIC: remesh ===
+Sculta-Pipe // Remesh, Bisect & Import:
+- `remesh(voxel_size=0.0)` — Surface Nets voxel remesh (0 = auto diag/28; heals dirty/multi-shell meshes to watertight)
+- `bisect(normal=(0,0,1), offset=0.0, clear_inner=false)` — plane cut with a planar cap unless an existing opening survives
+- `load("path.glb|obj|stl")` — import external 3D asset (or uploaded key in sculta-server)
+- `features(part)` — compile & cache compact CAD facts (planes, bores/bosses, symmetry, wall thickness)
+=== TOPIC: scene ===
+Sculta-Pipe // Multi-Object Scene Graph, Hierarchy & Instancing:
+- `part = expr | group("pavilion/drum")` or `group("pavilion/drum", ["a", "b"])` — build nested glTF parents. Both forms accept pivot="origin" (default), "base", "center" or (x,y,z) in world units. Bounds include all descendants.
+- `inst(proto, at=[(x,y,z),...], rot=[(rx,ry,rz),...], scale=..., group="pavilion/grille", name="bar")` — spawn lightweight instances sharing 1 `Arc<PolyMesh>` prototype (O(1) RAM, 1-line observe summary, shared glTF mesh).
+- `part | decal_anchor("label", size=(w,h[,d]), at=(x,y,z), normal=(0,0,1), up=(0,1,0), mode="foil_sticker")` — attach an OBB decal projection frame (auto-transforms with part & exports in glTF `extras` / `asset.extras.sculta_decals`).
+- For three instances, use `scale=[(sx,sy,sz)]` for a shared scale or `scale=[(s,s,s), ...]` for individual sizes. A flat triple of unequal numbers is ambiguous.
+- Automatic O(V) GLB deduplication also collapses identical/translated/rotated/scaled parts into 1 shared glTF mesh automatically.
+- Engine-ready GLB nodes: bare `pivot("base"|"center"|"origin")` sets every part's origin (geometry is stored relative to it; world placement unchanged); per part `| pivot("base")` or a hinge point `| pivot((x,y,z))` (set last). A scene that uses part pivots keeps one mesh per part (no deduplication).
+- Pass `scene: true` to MCP `export` (or `--scene` in `sculta eval` / `sculta render` / `sculta draw`) to export ALL named parts & instances together (`.glb`/`.blend` hierarchy, `.obj` `o <name>` groups, multi-`<object>` `.3mf`, multi-solid `.step`, combined `.stl`, and full-scene `.png`/`.svg` previews). Without `--scene`, only the last-modified part exports.
+- Prefix temporary/helper meshes with `_` (e.g. `_bar = ...`) so they stay local and do not appear in `scene.parts` or `scene: true` exports; remove an existing named part or instance set with `del("name")`.

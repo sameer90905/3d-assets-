@@ -1,0 +1,10 @@
+Commit SHA: ad920b892b0e4db71b7876c4367418a1d02ffeca
+Branch: local/high-quality
+Remotes: 
+Status:
+On branch local/high-quality
+nothing to commit, working tree clean
+Top-level structure:
+.git, .github, assets, bench, bin, contribute, crates, docs, examples, grammar, lib, notebooks, research, sandbox, scripts, tests, wasm, .gitignore, AGENTS.md, Cargo.lock, Cargo.toml, clippy.toml, CONTRIBUTING.md, Dockerfile, LICENSE, llms.txt, package-lock.json, package.json, README.md, ROADMAP.md, SKILL.md, tear.pins.json
+Crates:
+sculta-cad, sculta-cli, sculta-core, sculta-lang, sculta-mcp, sculta-print, sculta-server, sculta-wasm

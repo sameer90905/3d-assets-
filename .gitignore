@@ -1,6 +1,7 @@
 # Dependencies & build caches
 node_modules/
 sculta/target/
+local-tools/sculta-high-quality-output/build/
 character-studio/dist/
 target/
 *.rs.bk

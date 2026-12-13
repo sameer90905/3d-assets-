@@ -1,0 +1,2 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running `D:\ANANDARA_ENGINE\local-tools\sculta-high-quality-output\build\debug\sculta.exe spec`

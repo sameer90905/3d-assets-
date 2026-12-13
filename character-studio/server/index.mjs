@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const WORKSPACE_ROOT = path.resolve('D:\\ANANDARA_ENGINE');
+const MODELS_ROOT = path.resolve('D:\\a1 models');
 const PORT = Number(process.env.PORT || 3001);
 
 const ALLOWED_EXTS = new Set(['.glb', '.gltf', '.png', '.jpg', '.jpeg', '.webp', '.md', '.json']);
@@ -17,17 +18,34 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
+function isWithinRoot(target, root) {
+  const normRoot = root.toLowerCase();
+  const normTarget = target.toLowerCase();
+  return normTarget.startsWith(normRoot + path.sep) || normTarget === normRoot;
+}
+
 function safeResolveWorkspacePath(relOrAbs) {
   if (!relOrAbs || typeof relOrAbs !== 'string') return null;
-  const resolved = path.isAbsolute(relOrAbs)
-    ? path.resolve(relOrAbs)
-    : path.resolve(WORKSPACE_ROOT, relOrAbs);
-  const normRoot = WORKSPACE_ROOT.toLowerCase();
-  const normTarget = resolved.toLowerCase();
-  if (!normTarget.startsWith(normRoot + path.sep) && normTarget !== normRoot) return null;
-  const ext = path.extname(resolved).toLowerCase();
+  const ext = path.extname(relOrAbs).toLowerCase();
   if (!ALLOWED_EXTS.has(ext)) return null;
-  return resolved;
+
+  if (path.isAbsolute(relOrAbs)) {
+    const resolved = path.resolve(relOrAbs);
+    if (isWithinRoot(resolved, MODELS_ROOT) || isWithinRoot(resolved, WORKSPACE_ROOT)) {
+      return resolved;
+    }
+    return null;
+  }
+
+  const fromModels = path.resolve(MODELS_ROOT, relOrAbs);
+  if (isWithinRoot(fromModels, MODELS_ROOT) && fs.existsSync(fromModels)) {
+    return fromModels;
+  }
+  const fromWorkspace = path.resolve(WORKSPACE_ROOT, relOrAbs);
+  if (isWithinRoot(fromWorkspace, WORKSPACE_ROOT)) {
+    return fromWorkspace;
+  }
+  return null;
 }
 
 function classifyStage(name) {
@@ -76,25 +94,36 @@ function discoverOutputs() {
     }
   }
 
-  const entries = fs.readdirSync(WORKSPACE_ROOT, { withFileTypes: true });
   const artifacts = [];
-  for (const ent of entries) {
-    if (!ent.isFile()) continue;
-    const ext = path.extname(ent.name).toLowerCase();
-    if (!ALLOWED_EXTS.has(ext)) continue;
-    const full = path.join(WORKSPACE_ROOT, ent.name);
-    const st = fs.statSync(full);
-    artifacts.push({
-      id: ent.name,
-      name: ent.name,
-      type: classifyType(ext),
-      file: ent.name,
-      stage: classifyStage(ent.name),
-      exists: true,
-      sizeBytes: st.size,
-      mtime: st.mtime.toISOString(),
-    });
+  function scanDir(dir, baseRoot, recursive) {
+    if (!fs.existsSync(dir)) return;
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const ent of entries) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (recursive) scanDir(full, baseRoot, true);
+        continue;
+      }
+      if (!ent.isFile()) continue;
+      const ext = path.extname(ent.name).toLowerCase();
+      if (!ALLOWED_EXTS.has(ext)) continue;
+      const st = fs.statSync(full);
+      const rel = path.relative(baseRoot, full).replace(/\\/g, '/');
+      artifacts.push({
+        id: rel,
+        name: ent.name,
+        type: classifyType(ext),
+        file: rel,
+        stage: classifyStage(rel),
+        exists: true,
+        sizeBytes: st.size,
+        mtime: st.mtime.toISOString(),
+      });
+    }
   }
+
+  scanDir(MODELS_ROOT, MODELS_ROOT, true);
+  scanDir(WORKSPACE_ROOT, WORKSPACE_ROOT, false);
   return { source: 'directory_scan', project_name: 'ANANDARA Engine Workspace', artifacts };
 }
 
