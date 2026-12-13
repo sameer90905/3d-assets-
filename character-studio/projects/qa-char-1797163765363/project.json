@@ -1,0 +1,29 @@
+{
+  "id": "qa-char-1797163765363",
+  "name": "QA_Char_1797163765363",
+  "description": "",
+  "artStyle": "Anime Stylized",
+  "targetHeightMm": 1780,
+  "engine": "UE5.5",
+  "instructions": "",
+  "createdAt": "2026-12-13T12:09:25.552Z",
+  "references": [
+    {
+      "id": "ref-1797163765731",
+      "filename": "1797163765729_char001_stage3_2_front.png",
+      "originalName": "char001_stage3_2_front.png",
+      "angle": "front",
+      "sizeBytes": 284553,
+      "uploadedAt": "2026-12-13T12:09:25.731Z"
+    }
+  ],
+  "analysis": null,
+  "decomposition": {
+    "version": 0,
+    "status": "draft",
+    "readyForDesign": false,
+    "components": [],
+    "history": []
+  },
+  "feedback": []
+}

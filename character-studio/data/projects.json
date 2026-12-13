@@ -1,0 +1,444 @@
+[
+  {
+    "id": "anandara-mmorpg",
+    "name": "ANANDARA MMORPG (UE 5.5)",
+    "workspaceRoot": "D:\\ANANDARA_ENGINE",
+    "characters": [
+      {
+        "id": "char-001",
+        "name": "Character 001 — Male Adventurer",
+        "targetHeightMm": 1780,
+        "headRatio": 7.8,
+        "currentStage": "Stage 4.1.1 — Hair Silhouette Refinement",
+        "referenceImages": [
+          {
+            "path": "char001_stage3_2_front.png",
+            "label": "Stage 3.2 Front (Base)"
+          },
+          {
+            "path": "char001_hair_411_front.png",
+            "label": "Stage 4.1.1 Hair Front"
+          },
+          {
+            "path": "char001_hair_411_three_quarter.png",
+            "label": "Stage 4.1.1 Hair 3/4"
+          }
+        ],
+        "inputModel": {
+          "path": "char001_stage3_2_final.glb",
+          "label": "Stage 3.2 Base Mesh"
+        },
+        "outputModel": {
+          "path": "char001_hair_stage4_1_1.glb",
+          "label": "Stage 4.1.1 Hair GLB"
+        },
+        "comparisons": [
+          {
+            "id": "cmp-hair-front",
+            "label": "Hair Front (4.1 vs 4.1.1)",
+            "before": {
+              "path": "char001_hair_front.png",
+              "label": "Stage 4.1"
+            },
+            "after": {
+              "path": "char001_hair_411_front.png",
+              "label": "Stage 4.1.1"
+            }
+          },
+          {
+            "id": "cmp-hair-3q",
+            "label": "Hair 3/4 (4.1 vs 4.1.1)",
+            "before": {
+              "path": "char001_hair_three_quarter.png",
+              "label": "Stage 4.1"
+            },
+            "after": {
+              "path": "char001_hair_411_three_quarter.png",
+              "label": "Stage 4.1.1"
+            }
+          },
+          {
+            "id": "cmp-body-front",
+            "label": "Anatomy Front (3.1 vs 3.2)",
+            "before": {
+              "path": "char001_stage3_1_front.png",
+              "label": "Stage 3.1"
+            },
+            "after": {
+              "path": "char001_stage3_2_front.png",
+              "label": "Stage 3.2"
+            }
+          }
+        ],
+        "components": [
+          {
+            "id": "head",
+            "name": "Head",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": {
+              "path": "char001_stage2_base.glb",
+              "label": "Stage 2 Base"
+            },
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": {
+              "path": "char001_stage3_2_front.png",
+              "label": "Front QA"
+            },
+            "blenderFile": {
+              "path": "char001_stage3_2.blend",
+              "label": "Stage 3.2 Blend"
+            },
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": 362,
+              "faces": 360,
+              "triangles": 360,
+              "watertight": true,
+              "normalsOk": true,
+              "boundaryEdges": 0,
+              "uvStretchMax": 1.009,
+              "uvInversions": 0,
+              "fileSizeBytes": null,
+              "reportFile": "CHARACTER_001_STAGE_3_2_REPORT.md"
+            }
+          },
+          {
+            "id": "hair",
+            "name": "Hair",
+            "version": "v4.1.1",
+            "stage": "Stage 4.1.1",
+            "inputFile": {
+              "path": "char001_hair_base.glb",
+              "label": "Stage 4.1 Hair Base"
+            },
+            "outputFile": {
+              "path": "char001_hair_stage4_1_1.glb",
+              "label": "Stage 4.1.1 Hair"
+            },
+            "previewImage": {
+              "path": "char001_hair_411_front.png",
+              "label": "Hair Front QA"
+            },
+            "blenderFile": {
+              "path": "char001_hair_411_stage4_1_1.blend",
+              "label": "Stage 4.1.1 Blend"
+            },
+            "status": "pending_review",
+            "notes": "Playwright M001.2 verified",
+            "qa": {
+              "vertices": 3375,
+              "faces": 3504,
+              "triangles": 3504,
+              "watertight": true,
+              "normalsOk": true,
+              "boundaryEdges": 0,
+              "uvStretchMax": 1.015,
+              "uvInversions": 0,
+              "fileSizeBytes": null,
+              "reportFile": "CHARACTER_001_STAGE_4_1_1_REPORT.md"
+            }
+          },
+          {
+            "id": "torso",
+            "name": "Torso",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": {
+              "path": "char001_stage2_base.glb",
+              "label": "Stage 2 Base"
+            },
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": {
+              "path": "char001_stage3_1_closeup_torso.png",
+              "label": "Torso QA"
+            },
+            "blenderFile": {
+              "path": "char001_stage3_2.blend",
+              "label": "Stage 3.2 Blend"
+            },
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": 602,
+              "faces": 600,
+              "triangles": 600,
+              "watertight": true,
+              "normalsOk": true,
+              "boundaryEdges": 0,
+              "uvStretchMax": 1.015,
+              "uvInversions": 0,
+              "fileSizeBytes": null,
+              "reportFile": "CHARACTER_001_STAGE_3_2_REPORT.md"
+            }
+          },
+          {
+            "id": "hands",
+            "name": "Hands & Wrists",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": {
+              "path": "char001_stage3_1_refined.glb",
+              "label": "Stage 3.1"
+            },
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": {
+              "path": "char001_stage3_2_hand_front.png",
+              "label": "Hand Front QA"
+            },
+            "blenderFile": {
+              "path": "char001_stage3_2.blend",
+              "label": "Stage 3.2 Blend"
+            },
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": 1044,
+              "faces": 1640,
+              "triangles": 1640,
+              "watertight": true,
+              "normalsOk": true,
+              "boundaryEdges": 0,
+              "uvStretchMax": 1.023,
+              "uvInversions": 0,
+              "fileSizeBytes": null,
+              "reportFile": "CHARACTER_001_STAGE_3_2_REPORT.md"
+            }
+          },
+          {
+            "id": "face",
+            "name": "Face & Eyes",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "arms",
+            "name": "Arms",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": null,
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "legs",
+            "name": "Legs",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": null,
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "feet",
+            "name": "Feet",
+            "version": "v3.2",
+            "stage": "Stage 3.2",
+            "inputFile": null,
+            "outputFile": {
+              "path": "char001_stage3_2_final.glb",
+              "label": "Stage 3.2 Final"
+            },
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "inner_jacket",
+            "name": "Inner Jacket",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "outer_coat",
+            "name": "Outer Coat",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "cape",
+            "name": "Cape",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "armour",
+            "name": "Armour",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          },
+          {
+            "id": "accessories",
+            "name": "Accessories",
+            "version": "Planned",
+            "stage": "Stage 4+",
+            "inputFile": null,
+            "outputFile": null,
+            "previewImage": null,
+            "blenderFile": null,
+            "status": "pending_review",
+            "notes": "",
+            "qa": {
+              "vertices": null,
+              "faces": null,
+              "triangles": null,
+              "watertight": null,
+              "normalsOk": null,
+              "boundaryEdges": null,
+              "uvStretchMax": null,
+              "uvInversions": null,
+              "fileSizeBytes": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sam",
+    "name": "sam",
+    "workspaceRoot": "D:\\ANANDARA_ENGINE",
+    "characters": []
+  }
+]

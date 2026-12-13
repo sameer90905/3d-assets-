@@ -1,0 +1,16 @@
+{
+  "visible": [
+    "Head & hair silhouette",
+    "Torso & upper-body proportions",
+    "Limb & footwear silhouette"
+  ],
+  "inferred": [
+    "Symmetrical A-pose joint pivots",
+    "Layered clothing separation"
+  ],
+  "unknown": [
+    "Rear surface details if only front reference is supplied"
+  ],
+  "analyzedAt": "2026-12-13T12:09:26.946Z",
+  "acpAvailable": true
+}

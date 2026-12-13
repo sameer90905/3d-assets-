@@ -1,0 +1,203 @@
+{
+  "version": 5,
+  "status": "draft",
+  "readyForDesign": false,
+  "components": [
+    {
+      "component_id": "head",
+      "component_name": "Head & Face",
+      "component_category": "anatomy",
+      "parent_component": "neck",
+      "description": "Cranium, jaw, and facial base",
+      "visible_geometry": [
+        "Front facial silhouette"
+      ],
+      "inferred_geometry": [
+        "Occipital skull"
+      ],
+      "unknown_geometry": [
+        "Rear hair-covered neck"
+      ],
+      "attachment_points": [
+        "neck_top"
+      ],
+      "shared_boundaries": [
+        "neck"
+      ],
+      "dependencies": [],
+      "proposed_pivot": [
+        0,
+        0,
+        1552
+      ],
+      "bounding_region": [
+        [
+          0.42,
+          0.05
+        ],
+        [
+          0.58,
+          0.05
+        ],
+        [
+          0.58,
+          0.18
+        ],
+        [
+          0.42,
+          0.18
+        ]
+      ],
+      "estimated_dimensions": {
+        "heightMm": 228
+      },
+      "confidence": 0.92,
+      "modelling_priority": 1,
+      "special_requirements": [
+        "Maintain 7.8-head ratio"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "component_id": "torso",
+      "component_name": "Torso & Jacket",
+      "component_category": "clothing",
+      "parent_component": "pelvis",
+      "description": "Upper body and layered jacket",
+      "visible_geometry": [
+        "Chest, shoulders, waist"
+      ],
+      "inferred_geometry": [
+        "Back musculature"
+      ],
+      "unknown_geometry": [
+        "Under-coat layer"
+      ],
+      "attachment_points": [
+        "neck",
+        "shoulder_l",
+        "shoulder_r",
+        "pelvis"
+      ],
+      "shared_boundaries": [
+        "pelvis",
+        "arms"
+      ],
+      "dependencies": [
+        "head"
+      ],
+      "proposed_pivot": [
+        0,
+        0,
+        1100
+      ],
+      "bounding_region": [
+        [
+          0.35,
+          0.19
+        ],
+        [
+          0.65,
+          0.19
+        ],
+        [
+          0.65,
+          0.48
+        ],
+        [
+          0.35,
+          0.48
+        ]
+      ],
+      "estimated_dimensions": {
+        "heightMm": 520
+      },
+      "confidence": 0.88,
+      "modelling_priority": 2,
+      "special_requirements": [
+        "Deformation-ready shoulder loops"
+      ],
+      "review_status": "draft"
+    },
+    {
+      "component_id": "legs_boots",
+      "component_name": "Legs & Boots",
+      "component_category": "anatomy",
+      "parent_component": "pelvis",
+      "description": "Lower body, pants, and knee-high boots",
+      "visible_geometry": [
+        "Thighs, knees, boots"
+      ],
+      "inferred_geometry": [
+        "Rear calf silhouette"
+      ],
+      "unknown_geometry": [
+        "Boot sole tread"
+      ],
+      "attachment_points": [
+        "hip_l",
+        "hip_r"
+      ],
+      "shared_boundaries": [
+        "pelvis"
+      ],
+      "dependencies": [
+        "torso"
+      ],
+      "proposed_pivot": [
+        0,
+        0,
+        900
+      ],
+      "bounding_region": [
+        [
+          0.38,
+          0.49
+        ],
+        [
+          0.62,
+          0.49
+        ],
+        [
+          0.62,
+          0.96
+        ],
+        [
+          0.38,
+          0.96
+        ]
+      ],
+      "estimated_dimensions": {
+        "heightMm": 890
+      },
+      "confidence": 0.9,
+      "modelling_priority": 3,
+      "special_requirements": [
+        "Knee bend edge loops"
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "timestamp": "2026-12-13T10:53:18.732Z",
+      "status": "draft"
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-13T12:09:07.163Z",
+      "status": "draft"
+    },
+    {
+      "version": 4,
+      "timestamp": "2026-12-13T12:09:09.212Z",
+      "status": "draft"
+    },
+    {
+      "version": 5,
+      "timestamp": "2026-12-13T12:09:14.433Z",
+      "status": "draft"
+    }
+  ]
+}

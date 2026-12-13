@@ -1,0 +1,30 @@
+# Dependencies & build caches
+node_modules/
+sculta/target/
+character-studio/dist/
+target/
+*.rs.bk
+
+# Test & Playwright artifacts
+character-studio/test-results/
+character-studio/playwright-report/
+
+# Blender backup saves
+*.blend1
+*.blend2
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.bak
+*.ar_bak
+
+# Secrets & credentials
+.env
+.env.*
+.npmrc
+*.tgz
+*.pem
+*.p12

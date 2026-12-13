@@ -1,0 +1,17 @@
+{
+  "input_glb": "D:\\ANANDARA_ENGINE\\char001_stage3_2_final.glb",
+  "target_component": "torso_neck",
+  "output_dir": "D:\\ANANDARA_ENGINE\\high-poly-pipeline",
+  "profile": "STANDARD",
+  "profiles": {
+    "PREVIEW": { "voxel_size": 0.008, "multires_levels": 0, "retopo_quads": 6000, "texture_size": 1024, "bake_samples": 16 },
+    "STANDARD": { "voxel_size": 0.0045, "multires_levels": 1, "retopo_quads": 17500, "texture_size": 2048, "bake_samples": 32 },
+    "HERO": { "voxel_size": 0.003, "multires_levels": 1, "retopo_quads": 17500, "texture_size": 4096, "bake_samples": 64 }
+  },
+  "lods": {
+    "lod0": 35000,
+    "lod1": 18000,
+    "lod2": 9000,
+    "lod3": 4000
+  }
+}

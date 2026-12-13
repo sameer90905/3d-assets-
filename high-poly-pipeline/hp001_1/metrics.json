@@ -1,0 +1,44 @@
+{
+  "elapsed_sec": 64.59,
+  "highpoly": {
+    "vertices": 167242,
+    "faces": 167240,
+    "triangles": 334480,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0
+  },
+  "lods": {
+    "lod0": {
+      "vertices": 16451,
+      "faces": 16449,
+      "triangles": 32898,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0
+    },
+    "lod1": {
+      "vertices": 9002,
+      "faces": 11577,
+      "triangles": 18000,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0
+    },
+    "lod2": {
+      "vertices": 4502,
+      "faces": 6809,
+      "triangles": 9000,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0
+    },
+    "lod3": {
+      "vertices": 2002,
+      "faces": 3495,
+      "triangles": 4000,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0
+    }
+  },
+  "face_center_deviation_mm": {
+    "mean": 0.0538,
+    "max": 0.7468
+  }
+}
